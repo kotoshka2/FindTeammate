@@ -1,0 +1,77 @@
+﻿@page "/party/create"
+@using System.Net.Http.Json
+
+<EditForm Model="partyModel" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="container mt-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h3 class="mb-3">Создать Пати</h3>
+
+                <div class="mb-3">
+                    <label class="form-label">Игра</label>
+                    <InputSelect @bind-Value="partyModel.Game" class="form-select" required>
+                        <option value="">-- Выбрать игру --</option>
+                        <option>CS2</option>
+                        <option>Dota 2</option>
+                        <option>Valorant</option>
+                        <option>PUBG</option>
+                    </InputSelect>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ник</label>
+                    <InputText @bind-Value="partyModel.Nickname" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Описание</label>
+                    <InputTextArea @bind-Value="partyModel.Description" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Максимум человек</label>
+                    <InputNumber @bind-Value="partyModel.MaxPlayers" class="form-control" Min="2" Max="50" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Стиль</label>
+                    <InputSelect @bind-Value="partyModel.Style" class="form-select" required>
+                        <option value="rating">Рейтинг</option>
+                        <option value="pro">Про</option>
+                        <option value="fun">Фан</option>
+                    </InputSelect>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Возраст</label>
+                    <InputNumber @bind-Value="partyModel.Age" class="form-control" Min="10" Max="99" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Создать</button>
+
+            </div>
+        </div>
+    </div>
+</EditForm>
+
+@code {
+    private PartyModel partyModel = new();
+
+    private async Task HandleValidSubmit()
+    {
+        //await Http.PostAsJsonAsync("your_api", partyModel);
+    }
+
+    public class PartyModel
+    {
+        public string Game { get; set; }
+        public string Nickname { get; set; }
+        public string Description { get; set; }
+        public int MaxPlayers { get; set; }
+        public string Style { get; set; }
+        public int Age { get; set; }
+    }
+}
